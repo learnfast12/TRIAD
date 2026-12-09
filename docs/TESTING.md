@@ -9,5 +9,5 @@ Record actual results in this file after each run; do not quote numbers you have
 - Frontend: typecheck, lint, build pass
 - E2E (Playwright, demo mode, test-managed servers; requires `npm run build` first): 1 passed
 - Benchmark (`scripts/benchmark_triad.py`, demo_fixture mode, 20 scenarios with seeded flaws): Workhorse-only 0/20 non-blocked; full TRIAD (<=3 correction cycles) 15/20 non-blocked. Mean orchestration latency ~110-125 ms (fixture-backed; not LLM latency). Not a measure of live-LLM quality.
-- Docker Compose: images build and Postgres is healthy; full-stack run not yet verified (port conflict during first attempt).
+- Docker Compose: full stack (Postgres + backend + frontend) starts healthy; /health ok in demo_fixture mode, frontend returns 200.
 - CI (GitHub Actions): backend and frontend jobs passing.
