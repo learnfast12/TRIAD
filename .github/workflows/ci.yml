@@ -14,7 +14,7 @@ jobs:
       TRIAD_SECRET_KEY: ci-only-secret-key-at-least-32-characters-long
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"   # match your local version
       - run: sudo apt-get update && sudo apt-get install -y libcairo2-dev pkg-config
@@ -46,6 +46,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: cd frontend && npm ci && npm audit --audit-level=high
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.14" }
       - run: pip install pip-audit && pip-audit -r backend/requirements.txt
