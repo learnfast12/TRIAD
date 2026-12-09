@@ -19,6 +19,7 @@
 
 ## Table of Contents
 1. [Overview](#overview)
+   - [Hackathon Submission](#hackathon-submission)
 2. [The Problem](#the-problem)
 3. [Key Differentiators](#key-differentiators)
 4. [Architecture](#architecture)
@@ -58,6 +59,43 @@ Three specialised agents collaborate under an explicit, bounded state machine, a
 | **Mastermind** | Analyses the brief, classifies hard vs. soft constraints, surfaces missing requirements, decomposes work into a dependency-aware task graph |
 | **Workhorse** | Generates schedule, itemised budget, resource plan and checklist; revises flagged items |
 | **Devil's Advocate** | Independently audits the Workhorse output and returns severity-ranked findings with evidence and correction instructions. It never edits the plan itself |
+
+## Hackathon Submission
+
+**Chosen vertical:** AI Event Planning Assistant (_edit to match the exact vertical name on the portal_)
+
+**Persona:** an event organiser (e.g. a college technical-summit team) who has an event type, date, budget and guest count, and needs a plan they can trust.
+
+### Approach and logic
+TRIAD makes decisions from the user's context (budget, guests, date, venue capacity, requirements), not from a canned template:
+
+1. **Context to constraints.** Mastermind classifies inputs into hard constraints, soft preferences and unverified assumptions, and surfaces missing information.
+2. **Plan generation.** Workhorse produces schedule, itemised budget, resources and a dependency-aware checklist.
+3. **Verification by code.** A deterministic engine checks budget arithmetic, contingency, overlaps, dependency cycles, capacity and catering quantities.
+4. **Adversarial review.** Devil's Advocate returns severity-ranked findings; Workhorse revises, up to 3 bounded rounds.
+5. **Honest decision.** The final status is `READY`, `READY_WITH_WARNINGS` or `BLOCKED`. Infeasible requests (for example 500 guests on a ₹25,000 budget) are blocked rather than papered over.
+6. **Re-decision on change.** The What-If Lab and plan edits re-run the same logic against changed context.
+
+### How it works
+See [Architecture](#architecture) and [Agent Workflow](#agent-workflow). Run the built-in demo from the landing page to see the full reject, revise, revalidate cycle.
+
+### Assumptions
+- The default run uses `TRIAD_LLM_MODE=demo`, a deterministic fixture provider, so evaluators can run it without an API key. It is labelled `demo_fixture` everywhere and is not LLM inference.
+- Costs and quantities are heuristic or AI estimates, labelled as such. No vendor, venue or price is externally verified.
+- Venue capacity is optional; capacity checks run only when it is provided.
+- Access uses guest workspace sessions (no user accounts).
+- The system never books, pays or sends invitations. It only produces and validates a plan.
+- The plan covers a single event at a time; multi-event portfolios are out of scope.
+
+### Evaluation criteria mapping
+| Criterion | Evidence in this repo |
+|---|---|
+| Problem alignment | Three-agent planner with real constraint-based decisions, blocked-plan handling and a What-If simulator |
+| Code quality | Layered modular monolith, typed Pydantic contracts, Alembic migrations, ESLint and `tsc` clean, ADRs in `docs/DECISIONS.md` |
+| Security | See [Security](#security): schema-validated LLM output, rate limiting, idempotency, bounded loops, secrets only in backend env, CI dependency audit, Dependabot |
+| Efficiency | Bounded revision rounds and retries, idempotent generation, in-process orchestration with no extra infrastructure |
+| Testing | 36 backend tests (including 20 scenarios), Playwright E2E, benchmark, CI on every push |
+| Accessibility | Role- and label-based controls (exercised by the Playwright selectors), visible focus styles, `prefers-reduced-motion` support. A full audit is on the roadmap |
 
 ## The Problem
 

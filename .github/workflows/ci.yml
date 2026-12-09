@@ -19,7 +19,7 @@ jobs:
           python-version: "3.14"   # match your local version
       - run: sudo apt-get update && sudo apt-get install -y libcairo2-dev pkg-config
       - run: pip install -r backend/requirements.txt
-      - run: python -m pytest tests --ignore=tests/e2e -q
+      - run: python -m pytest tests --ignore=tests/e2e -q --cov=backend/app --cov-report=term-missing
 
   frontend:
     runs-on: ubuntu-latest
@@ -37,3 +37,15 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run build
+
+  security:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd frontend && npm ci && npm audit --audit-level=high
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - run: pip install pip-audit && pip-audit -r backend/requirements.txt
