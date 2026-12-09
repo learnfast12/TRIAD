@@ -1,0 +1,64 @@
+"""Shared enumerations and value objects for TRIAD."""
+
+from __future__ import annotations
+
+from enum import Enum
+
+
+class EvidenceStatus(str, Enum):
+    USER_PROVIDED = "USER_PROVIDED"
+    AI_ESTIMATED = "AI_ESTIMATED"
+    SYSTEM_CALCULATED = "SYSTEM_CALCULATED"
+    EXTERNALLY_VERIFIED = "EXTERNALLY_VERIFIED"
+    UNVERIFIED = "UNVERIFIED"
+    REQUIRES_CONFIRMATION = "REQUIRES_CONFIRMATION"
+
+
+class WorkflowState(str, Enum):
+    RECEIVED = "RECEIVED"
+    VALIDATING_INPUT = "VALIDATING_INPUT"
+    MASTERMINDED = "MASTERMINDED"
+    WORKHORSE_EXECUTING = "WORKHORSE_EXECUTING"
+    DETERMINISTIC_VALIDATION = "DETERMINISTIC_VALIDATION"
+    DEVILS_ADVOCATE_REVIEW = "DEVILS_ADVOCATE_REVIEW"
+    REVISION_REQUIRED = "REVISION_REQUIRED"
+    FINALIZED = "FINALIZED"
+    BLOCKED = "BLOCKED"
+    FAILED = "FAILED"
+
+
+class PlanReadinessStatus(str, Enum):
+    READY = "READY"
+    READY_WITH_WARNINGS = "READY_WITH_WARNINGS"
+    BLOCKED = "BLOCKED"
+
+
+class CheckStatus(str, Enum):
+    PASS = "PASS"
+    WARNING = "WARNING"
+    HARD_FAIL = "HARD_FAIL"
+
+
+class Severity(str, Enum):
+    CRITICAL = "CRITICAL"
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+
+
+class ResolutionStatus(str, Enum):
+    OPEN = "OPEN"
+    RESOLVED = "RESOLVED"
+    DISMISSED = "DISMISSED"
+    UNRESOLVED = "UNRESOLVED"
+
+
+class RequirementPriority(str, Enum):
+    HARD_CONSTRAINT = "HARD_CONSTRAINT"
+    SOFT_PREFERENCE = "SOFT_PREFERENCE"
+    UNRESOLVED_REQUIREMENT = "UNRESOLVED_REQUIREMENT"
+
+
+class ExecutionMode(str, Enum):
+    DEMO_FIXTURE = "demo_fixture"
+    LIVE_LLM = "live_llm"
