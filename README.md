@@ -50,7 +50,7 @@ See `.env.example`. Key vars: `DATABASE_URL`, `TRIAD_SECRET_KEY`, `TRIAD_LLM_MOD
 ## Tests
 ```bash
 python -m pytest tests --ignore=tests/e2e -q      # backend, no servers needed
-# E2E (needs backend on :8000 and frontend on :3000 running, plus Playwright):
+# E2E (run `npm run build` in frontend/ first; ports 8000/3000 must be free):
 python -m pytest tests/e2e -q
 python scripts/benchmark_triad.py
 ```
