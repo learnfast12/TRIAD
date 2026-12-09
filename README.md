@@ -62,7 +62,7 @@ Three specialised agents collaborate under an explicit, bounded state machine, a
 
 ## Hackathon Submission
 
-**Chosen vertical:** AI Event Planning Assistant (_edit to match the exact vertical name on the portal_)
+**Chosen vertical:** AI Event Planner
 
 **Persona:** an event organiser (e.g. a college technical-summit team) who has an event type, date, budget and guest count, and needs a plan they can trust.
 
