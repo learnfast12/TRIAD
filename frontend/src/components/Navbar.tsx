@@ -49,6 +49,7 @@ export function Navbar() {
           <nav aria-label="Primary navigation" className="flex items-center gap-1">
             <Link
               href="/"
+              aria-current={pathname === "/" ? "page" : undefined}
               className={cn(
                 "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                 pathname === "/"
@@ -60,6 +61,7 @@ export function Navbar() {
             </Link>
             <Link
               href="/events/new"
+              aria-current={pathname === "/events/new" ? "page" : undefined}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                 pathname === "/events/new"
@@ -76,6 +78,8 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           {health && <ExecutionModeBadge mode={health.execution_mode} />}
           <span
+            role="status"
+            aria-live="polite"
             className={cn(
               "hidden items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium sm:inline-flex",
               health?.status === "ok"
