@@ -12,7 +12,6 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?logo=docker&logoColor=white)
 
-<img src="docs/screenshots/landing.png" alt="TRIAD landing page" width="900">
 
 </div>
 
@@ -173,13 +172,6 @@ Demo mode is for repeatable demos and tests. It is never presented as live AI ([
 - **Versions and Revision History**: plan snapshots, field diffs
 - **Export**: CSV and PDF execution pack
 
-<!-- Add real screenshots, then uncomment:
-| Command Centre | Review Centre |
-|---|---|
-| ![Command Centre](docs/screenshots/command-centre.png) | ![Review Centre](docs/screenshots/review-centre.png) |
-| Validation | What-If Lab |
-| ![Validation](docs/screenshots/validation.png) | ![What-If](docs/screenshots/what-if.png) |
--->
 
 ## Tech Stack
 
