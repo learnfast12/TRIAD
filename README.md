@@ -41,7 +41,7 @@
 20. [Known Limitations](#known-limitations)
 21. [Roadmap](#roadmap)
 22. [Documentation Index](#documentation-index)
-23. [Team](#team)
+23. [Author](#author)
 24. [License](#license)
 
 ---
@@ -480,11 +480,13 @@ Backend start command: `alembic upgrade head && uvicorn app.main:app --host 0.0.
 | [DEPLOYMENT](docs/DEPLOYMENT.md) | Vercel, Render, PostgreSQL |
 | [DECISIONS](docs/DECISIONS.md) | Architectural decision records (ADR-001 to ADR-006) |
 
-## Team
+## Author
 
 | Name | Role | Contribution |
 |---|---|---|
-| _Add name_ | _Add role_ | _Add contribution_ |
+| Shravan Khanal ([@learnfast12](https://github.com/learnfast12)) | Solo developer | Product concept, architecture, agent orchestration, validation engine, backend, frontend, testing and documentation |
+
+Built as a solo submission. AI coding assistance was used during development, and all results reported in this README were verified by running the code.
 
 ## License
 
