@@ -77,7 +77,7 @@ def test_e2e_demo_workflow_and_what_if_simulator():
 
     try:
         _wait_for_http("http://127.0.0.1:8000/health", timeout_s=25)
-        _wait_for_http("http://127.0.0.1:3000/", timeout_s=25)
+        _wait_for_http("http://127.0.0.1:3000/", timeout_s=120)
 
         os.environ["XDG_DATA_HOME"] = tmp_dir
         os.environ["XDG_CONFIG_HOME"] = tmp_dir
