@@ -6,7 +6,7 @@ import hashlib
 import re
 import uuid
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from enum import Enum
 
 import jwt
@@ -97,7 +97,7 @@ def hash_token(raw_token: str) -> str:
 
 def create_workspace_token(user_id: str, settings: Settings, ttl_hours: int = 72) -> str:
     """Mint a signed HS256 workspace session JWT with fixed issuer/audience."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": user_id,
         "iss": JWT_ISSUER,

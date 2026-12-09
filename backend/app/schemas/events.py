@@ -9,12 +9,10 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.common import (
-    CheckStatus,
     EvidenceStatus,
     ExecutionMode,
     PlanReadinessStatus,
     RequirementPriority,
-    ResolutionStatus,
     Severity,
     WorkflowState,
 )

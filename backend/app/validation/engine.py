@@ -314,7 +314,7 @@ def validate_event_plan_deterministically(
         ev_start = _to_minutes(event.start_time)
         ev_end = _to_minutes(event.end_time)
         out_of_window = []
-        for idx, start_m, end_m, track, title in parsed_slots:
+        for idx, start_m, end_m, track, title in parsed_slots:  # noqa: B007
             # Allow 60 min early setup for Logistics/Operations track
             is_setup = any(k in (track + " " + title).lower() for k in ("setup", "logistics", "prep", "load-in"))
             min_allowed = ev_start - 60 if is_setup else ev_start

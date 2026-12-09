@@ -6,7 +6,10 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from app.schemas.common import CheckStatus, PlanReadinessStatus
-from app.validation.engine import ValidationInputEvent, validate_event_plan_deterministically
+from app.validation.engine import (
+    ValidationInputEvent,
+    validate_event_plan_deterministically,
+)
 
 
 def _base_event(**overrides) -> ValidationInputEvent:

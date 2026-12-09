@@ -29,7 +29,7 @@ class Settings(BaseModel):
     cors_origins: list[str] = Field(
         default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"]
     )
-    secret_key: str = "dev-only-insecure-secret-key-change-in-production-32bytes"
+    secret_key: str = "dev-only-insecure-secret-key-change-in-production-32bytes"  # noqa: S105
     allow_guest_workspace: bool = True
     rate_limit_per_minute: int = Field(default=120, ge=5, le=10000)
 

@@ -14,10 +14,10 @@ BACKEND_DIR = Path(__file__).resolve().parents[1] / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.core.config import get_settings  # noqa: E402
-from app.db.base import Base  # noqa: E402
-from app.db.session import get_engine, reset_engine_cache  # noqa: E402
-from app.main import app  # noqa: E402
+from app.core.config import get_settings
+from app.db.base import Base
+from app.db.session import get_engine, reset_engine_cache
+from app.main import app
 
 
 @pytest.fixture()

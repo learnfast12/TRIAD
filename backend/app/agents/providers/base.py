@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
 
-from app.schemas.agents import DevilsAdvocateReport, MastermindBlueprint, WorkhorseDraft
+from app.schemas.agents import MastermindBlueprint, WorkhorseDraft
 from app.schemas.common import ExecutionMode
 
 

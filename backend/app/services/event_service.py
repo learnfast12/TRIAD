@@ -13,15 +13,11 @@ from sqlalchemy.orm import selectinload
 from app.core.security import validate_prompt_input
 from app.db.base import utc_now
 from app.db.models import (
-    BudgetItem,
-    ChecklistTask,
     Event,
     EventPlan,
     EventRequirement,
     PlanVersion,
     RevisionHistory,
-    ScheduleItem,
-    TaskDependency,
     ValidationResult,
 )
 from app.schemas.events import EventCreate, EventOut, EventPlanOut, EventUpdate, PlanPatchRequest

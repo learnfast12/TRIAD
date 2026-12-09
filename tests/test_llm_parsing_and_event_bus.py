@@ -6,10 +6,8 @@ import asyncio
 import json
 
 import pytest
-
 from app.agents.providers.live import _extract_json_object
 from app.agents.stream import OrchestrationEventBus
-
 
 # ---------- _extract_json_object ----------
 

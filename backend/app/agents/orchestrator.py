@@ -37,7 +37,6 @@ from app.db.models import (
 )
 from app.schemas.agents import DevilsAdvocateReport, MastermindBlueprint, WorkhorseDraft
 from app.schemas.common import (
-    CheckStatus,
     ExecutionMode,
     PlanReadinessStatus,
     ResolutionStatus,

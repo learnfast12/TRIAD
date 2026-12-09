@@ -27,7 +27,7 @@ class WorkspaceSessionResponse(BaseModel):
     user_id: str
     display_name: str
     access_token: str
-    token_type: str = "bearer"
+    token_type: str = "bearer"  # noqa: S105
 
 
 @router.post("/workspace", response_model=WorkspaceSessionResponse, status_code=201)

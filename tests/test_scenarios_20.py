@@ -7,7 +7,6 @@ from datetime import date, timedelta
 from typing import Any
 
 import pytest
-
 from app.agents.orchestrator import run_triad_workflow
 from app.agents.providers.base import AgentCallResult, EventBriefContext, LLMProvider
 from app.core.config import get_settings
@@ -18,7 +17,12 @@ from app.schemas.agents import (
     ReviewFindingDraft,
     WorkhorseDraft,
 )
-from app.schemas.common import ExecutionMode, PlanReadinessStatus, Severity, WorkflowState
+from app.schemas.common import (
+    ExecutionMode,
+    PlanReadinessStatus,
+    Severity,
+    WorkflowState,
+)
 
 
 def _future_date(days: int = 30) -> str:

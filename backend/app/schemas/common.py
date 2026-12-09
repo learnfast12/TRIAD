@@ -34,7 +34,7 @@ class PlanReadinessStatus(str, Enum):
 
 
 class CheckStatus(str, Enum):
-    PASS = "PASS"
+    PASS = "PASS"  # noqa: S105
     WARNING = "WARNING"
     HARD_FAIL = "HARD_FAIL"
 

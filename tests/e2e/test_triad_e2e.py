@@ -32,7 +32,7 @@ def _wait_for_http(url: str, timeout_s: float = 30.0) -> None:
             r = httpx.get(url, timeout=2.0)
             if r.status_code < 500:
                 return
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
         time.sleep(0.4)
     raise TimeoutError(f"Service at {url} did not become ready within {timeout_s}s.")
@@ -132,10 +132,10 @@ def test_e2e_demo_workflow_and_what_if_simulator():
         backend_proc.terminate()
         try:
             frontend_proc.wait(timeout=5)
-        except Exception:
+        except Exception:  # noqa: BLE001
             frontend_proc.kill()
         try:
             backend_proc.wait(timeout=5)
-        except Exception:
+        except Exception:  # noqa: BLE001
             backend_proc.kill()
         shutil.rmtree(tmp_dir, ignore_errors=True)

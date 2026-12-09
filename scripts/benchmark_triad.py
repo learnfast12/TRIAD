@@ -14,13 +14,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.agents.orchestrator import run_triad_workflow  # noqa: E402
-from app.core.config import get_settings  # noqa: E402
-from app.db.base import Base  # noqa: E402
-from app.db.session import get_engine, get_session_factory, reset_engine_cache  # noqa: E402
-from app.schemas.events import EventCreate  # noqa: E402
-from app.services.event_service import create_event  # noqa: E402
-from app.api.deps import get_or_create_guest_user  # noqa: E402
+from app.agents.orchestrator import run_triad_workflow
+from app.api.deps import get_or_create_guest_user
+from app.core.config import get_settings
+from app.db.base import Base
+from app.db.session import get_engine, get_session_factory, reset_engine_cache
+from app.schemas.events import EventCreate
+from app.services.event_service import create_event
 
 BENCHMARK_CASES = [
     ("Tech Summit", "Conference", 200, 75000, "INR", 240),

@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import pytest
-from fastapi import HTTPException
-
 from app.core.config import get_settings
 from app.core.security import (
     RiskLevel,
@@ -15,6 +13,7 @@ from app.core.security import (
     validate_prompt_input,
     verify_workspace_token,
 )
+from fastapi import HTTPException
 
 
 def test_benign_text_is_safe():
