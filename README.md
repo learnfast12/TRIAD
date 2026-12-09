@@ -190,28 +190,43 @@ Demo mode is for repeatable demos and tests. It is never presented as live AI ([
 | DevOps | Docker, Docker Compose, GitHub Actions |
 
 ## Project Structure
+
+```text
 TRIAD/
 ├── backend/
-│ ├── app/
-│ │ ├── agents/ # orchestrator, prompts, stream, providers (base, demo, live)
-│ │ ├── api/v1/ # auth, events, router
-│ │ ├── core/ # config, logging, security
-│ │ ├── db/ # models, session, base
-│ │ ├── schemas/ # Pydantic contracts (agents, events, common)
-│ │ ├── services/ # event, simulator, export
-│ │ ├── validation/ # deterministic engine
-│ │ └── main.py
-│ ├── alembic/ # migrations
-│ ├── Dockerfile
-│ └── requirements.txt
+│   ├── app/
+│   │   ├── agents/            # orchestrator, prompts, stream
+│   │   │   └── providers/     # base contract, demo (fixtures), live (OpenAI/Gemini/Anthropic)
+│   │   ├── api/v1/            # auth, events, router
+│   │   ├── core/              # config, logging, security
+│   │   ├── db/                # models, session, base
+│   │   ├── schemas/           # Pydantic contracts (agents, events, common)
+│   │   ├── services/          # event, simulator, export
+│   │   ├── validation/        # deterministic validation engine
+│   │   └── main.py
+│   ├── alembic/               # database migrations
+│   ├── Dockerfile
+│   ├── pyproject.toml
+│   └── requirements.txt
 ├── frontend/
-│ └── src/{app,components,lib}
-├── tests/ # unit, scenario, API/security, e2e
-├── scripts/ # benchmark_triad.py
-├── docs/ # architecture, workflow, API, DB, security, testing, deployment, ADRs
+│   ├── src/
+│   │   ├── app/               # Next.js routes (landing, events/new, events/[id])
+│   │   ├── components/        # Navbar, ui, workspace views
+│   │   └── lib/               # api client, types, utils
+│   ├── Dockerfile
+│   └── package.json
+├── tests/
+│   ├── e2e/                   # Playwright end-to-end
+│   ├── test_deterministic_validation.py
+│   ├── test_scenarios_20.py
+│   └── test_api_and_security.py
+├── scripts/
+│   └── benchmark_triad.py
+├── docs/                      # architecture, workflow, API, DB, security, testing, deployment, ADRs
 ├── .github/workflows/ci.yml
 ├── docker-compose.yml
 └── .env.example
+```
 
 ## Getting Started
 
